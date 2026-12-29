@@ -12,13 +12,13 @@ export function Navbar() {
   return (
     <header className="site-navbar w-full bg-white border-b border-gray-100 sticky top-0 z-50">
       <div className="site-navbar__container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="site-navbar__row flex justify-between items-center h-24">
+        <div className="site-navbar__row flex justify-between items-center h-16 md:h-24">
           
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link href="/">
               <img
-                src="https://images.squarespace-cdn.com/content/v1/582f7e49e6f2e12eebc01f02/1548700299695-QN23SQ5EYN5CEZDRL0BU/LCL_LOGO+FINAL-14.png"
+                src="/assets/zanzibar-2018/LCL_LOGO+FINAL-14.png"
                 alt="Lights Camera Learn" 
                 width={80} 
                 height={80} 
@@ -84,8 +84,24 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Social Icons & Mobile Toggle */}
-          
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-md text-gray-800 hover:bg-gray-100 focus:outline-none"
+          >
+            {isMobileMenuOpen ? (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
 
